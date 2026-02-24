@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #ff00cc);
+    background-size:400% 400%;
+    animation: gradientMove 10s ease infinite;
+    overflow:hidden;
+}
+
+/* Moving Gradient Animation */
+@keyframes gradientMove {
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+}
+
+.logo{
+    position:absolute;
+    top:20px;
+    text-align:center;
+    width:100%;
+}
+
+.form-container{
+    width:380px;
+    padding:40px;
+    border-radius:20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+    border:1px solid rgba(0,255,255,0.4);
+    box-shadow:0 0 25px rgba(0,255,255,0.6);
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#00ffff;
+    text-shadow:0 0 10px #00ffff;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #00ffff;
+    background: transparent;
+    color:white;
+    font-size:14px;
+    outline:none;
+    transition:0.3s;
+}
+
+input::placeholder{
+    color:#ccc;
+}
+
+input:focus{
+    box-shadow:0 0 15px #00ffff;
+    border-color:#ff00ff;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background: linear-gradient(45deg, #ff00ff, #00ffff);
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+    box-shadow:0 0 15px #ff00ff;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px #00ffff, 0 0 40px #ff00ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+    <img src="{% static 'bus/logo.png' %}" alt="Bus Logo" width="100">
+</div>
+
+<div class="form-container">
+    <h2>Register</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="color:#ff4d4d; text-align:center; margin-bottom:15px; font-weight:bold;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <input type="text" name="fname" placeholder="First Name" required>
+        </div>
+
+        <div class="input-group">
+            <input type="text" name="lname" placeholder="Last Name">
+        </div>
+
+        <div class="input-group">
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

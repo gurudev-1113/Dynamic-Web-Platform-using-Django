@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff6a00, #ee0979);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.logo{
+    margin-bottom:20px;
+}
+
+.login-box{
+    width:350px;
+    padding:40px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius:15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    text-align:center;
+    color:white;
+}
+
+.login-box h2{
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+.input-box{
+    margin-bottom:20px;
+    text-align:left;
+}
+
+.input-box label{
+    font-size:14px;
+}
+
+.input-box input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#ffffff;
+    color:#333;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#000;
+    color:#fff;
+}
+
+.extra{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.extra a{
+    color:#fff;
+    text-decoration:none;
+}
+
+.extra a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+    <img src="{% static 'bus/logo.png' %}" alt="Bus Logo" width="100">
+</div>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        <div class="input-box">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="input-box">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <div class="extra">
+            <p>Don't have an account? 
+               <a href="{% url 'register' %}">Register</a>
+            </p>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
